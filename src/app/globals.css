@@ -1,8 +1,12 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #0a0e27;
+  --foreground: #e0e7ff;
+  --primary: #00ff41;
+  --secondary: #00d9ff;
+  --accent: #ffcd42;
+  --danger: #ff006e;
 }
 
 @theme inline {
@@ -12,15 +16,169 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  @apply antialiased;
+}
+
+html {
+  @apply h-full;
 }
 
 body {
-  background: var(--background);
+  @apply min-h-full flex flex-col;
+  background: linear-gradient(135deg, #0a0e27 0%, #1a1a4d 25%, #0d1b2a 50%, #1a0d2e 75%, #0a0e27 100%);
+  background-attachment: fixed;
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: 'JetBrains Mono', 'Courier New', monospace;
+}
+
+/* Neon Glow Effects */
+@keyframes neon-glow {
+  0%, 100% {
+    text-shadow:
+      0 0 10px rgba(0, 255, 65, 0.8),
+      0 0 20px rgba(0, 255, 65, 0.6),
+      0 0 30px rgba(0, 255, 65, 0.4);
+  }
+  50% {
+    text-shadow:
+      0 0 10px rgba(0, 255, 65, 1),
+      0 0 20px rgba(0, 255, 65, 0.8),
+      0 0 30px rgba(0, 255, 65, 0.6),
+      0 0 40px rgba(0, 255, 65, 0.4);
+  }
+}
+
+@keyframes cyan-glow {
+  0%, 100% {
+    text-shadow:
+      0 0 10px rgba(0, 217, 255, 0.8),
+      0 0 20px rgba(0, 217, 255, 0.6),
+      0 0 30px rgba(0, 217, 255, 0.4);
+  }
+  50% {
+    text-shadow:
+      0 0 10px rgba(0, 217, 255, 1),
+      0 0 20px rgba(0, 217, 255, 0.8),
+      0 0 30px rgba(0, 217, 255, 0.6),
+      0 0 40px rgba(0, 217, 255, 0.4);
+  }
+}
+
+@keyframes border-glow {
+  0%, 100% {
+    box-shadow: inset 0 0 10px rgba(0, 255, 255, 0.3), 0 0 10px rgba(0, 255, 255, 0.1);
+  }
+  50% {
+    box-shadow: inset 0 0 20px rgba(0, 255, 255, 0.5), 0 0 20px rgba(0, 255, 255, 0.3);
+  }
+}
+
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pulse-neon {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+.animate-neon-glow {
+  animation: neon-glow 2s ease-in-out infinite;
+}
+
+.animate-cyan-glow {
+  animation: cyan-glow 2s ease-in-out infinite;
+}
+
+.animate-border-glow {
+  animation: border-glow 2s ease-in-out infinite;
+}
+
+.animate-slide-in {
+  animation: slide-in 0.5s ease-out;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.5s ease-out;
+}
+
+.animate-pulse-neon {
+  animation: pulse-neon 2s ease-in-out infinite;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animation-delay-2000 {
+  animation-delay: 2000ms;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #00ff41, #00d9ff);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #00ff65, #00ffff);
+}
+
+/* Selection */
+::selection {
+  background-color: rgba(0, 255, 65, 0.3);
+  color: #00ff41;
+}
+
+/* Code and Monospace */
+code, .font-mono {
+  font-family: 'JetBrains Mono', 'Courier New', monospace;
+  letter-spacing: 0.05em;
+}
+
+/* Focus States */
+button:focus-visible {
+  @apply outline-none ring-2 ring-offset-2 ring-cyan-400 ring-offset-slate-900;
+}
+
+input:focus-visible {
+  @apply outline-none ring-2 ring-offset-2 ring-cyan-400 ring-offset-slate-900;
 }
